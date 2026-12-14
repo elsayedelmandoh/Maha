@@ -36,6 +36,9 @@ jobs:
       - name: Install dependencies
         run: poetry install
 
+      - name: Make setuptools available to the docs build
+        run: poetry run python -m pip install setuptools
+
       - name: Run doctests in rst files
         run: cd docs && poetry run make doctest && poetry run pytest --doctest-glob="*.rst"
 
